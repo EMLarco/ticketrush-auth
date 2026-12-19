@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TicketRush | Token authentication</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>TicketRush</h1>
+    <p>Distributed seat reservations with token-based authentication</p>
+    <p class="seats"><strong id="seats">–</strong> seats available</p>
+  </header>
+  <main>
+    <section>
+      <h2>Identity</h2>
+      <div id="signed-out">
+        <p>Choose a provider to log in.</p>
+        <div class="actions">
+          <a class="button" id="login-google" href="/auth/google">Log in with Google</a>
+          <a class="button" id="login-github" href="/auth/github">Log in with GitHub</a>
+          <a class="button" id="login-auth0" href="/auth/auth0/login">Log in with Auth0</a>
+        </div>
+        <p id="missing" class="note"></p>
+      </div>
+      <div id="signed-in" hidden>
+        <div class="profile">
+          <img id="picture" alt="Profile picture" width="64" height="64" referrerpolicy="no-referrer">
+          <dl>
+            <dt>Name</dt><dd id="name"></dd>
+            <dt>Email</dt><dd id="email"></dd>
+            <dt>Subject</dt><dd id="subject"></dd>
+            <dt>Role</dt><dd id="role"></dd>
+            <dt>Protocol</dt><dd id="protocol"></dd>
+          </dl>
+        </div>
+        <button id="logout" class="secondary">Log out</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Local JWT</h2>
+      <p>The token is kept in page memory only.</p>
+      <div class="actions">
+        <button id="issue">Get JWT</button>
+        <button id="inspect" class="secondary">Decode JWT</button>
+        <button id="copy" class="secondary">Copy for Postman</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Protected resources</h2>
+      <div class="actions">
+        <button data-call="POST /reserve">Reserve a seat</button>
+        <button data-call="GET /reservations">My reservations</button>
+        <button data-call="POST /reset" class="secondary">Reset event (admin only)</button>
+      </div>
+      <h3>Security tests on GET /reservations</h3>
+      <div class="actions">
+        <button data-test="missing" class="secondary">No token</button>
+        <button data-test="tampered" class="secondary">Modified token</button>
+        <button data-test="expired" class="secondary">Expired token</button>
+      </div>
+    </section>
+
+    <section id="auth0-section">
+      <h2>API protected by Auth0</h2>
+      <p>The server keeps the Auth0 access token and calls the API with it.</p>
+      <div class="actions">
+        <button data-auth0="claims">Decode access token</button>
+        <button data-auth0="call/valid">Valid token</button>
+        <button data-auth0="call/missing" class="secondary">No token</button>
+        <button data-auth0="call/tampered" class="secondary">Modified token</button>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Response</h2>
+      <p id="status" class="status" role="status">No request sent yet</p>
+      <pre id="output">Use any button above to send a request.</pre>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
